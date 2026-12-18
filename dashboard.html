@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Placement System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand"><a href="{{ url_for('index') }}">🎓 Student Placement Portal</a></div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Jobs</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="btn-outline">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="dashboard-grid">
+            <section class="card">
+                <h2>माझे प्रोफाइल</h2>
+                <p><strong>नाव:</strong> {{ user.name }}</p>
+                <p><strong>ईमेल:</strong> {{ user.email }}</p>
+                <p><strong>Placement Status:</strong> <span class="badge">{{ user.placement_status }}</span></p>
+
+                <form method="POST" action="{{ url_for('update_profile') }}" class="mt-1">
+                    <label>Department</label>
+                    <input type="text" name="department" value="{{ user.department }}" required>
+
+                    <label>CGPA</label>
+                    <input type="number" step="0.01" min="0" max="10" name="cgpa" value="{{ user.cgpa }}" required>
+
+                    <button type="submit" class="btn-primary full-width">Update Profile</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h2>केलेले अर्ज (Applied Jobs)</h2>
+                {% if applications %}
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Role</th>
+                                <th>Package</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app_item in applications %}
+                            <tr>
+                                <td>{{ app_item.company_name }}</td>
+                                <td>{{ app_item.job_role }}</td>
+                                <td>{{ app_item.package_lpa }} LPA</td>
+                                <td><span class="status-pill">{{ app_item.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p>तुम्ही अद्याप कोणत्याही नोकरीसाठी अर्ज केलेला नाही. <a href="{{ url_for('index') }}">Jobs पहा</a>.</p>
+                {% endif %}
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

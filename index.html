@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Placement System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">🎓 Student Placement Portal</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Jobs</a>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="btn-outline">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="btn-primary">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>A NEW BEGINNING IN YOUR CEREER</h1>
+        <p>Explore Active Campus Placement Opportunities. Check Your Eligibility and Apply Easily.</p>
+        <input type="text" id="jobSearch" placeholder="कंपनी किंवा रोल शोधा (उदा. TCS, Pune)..." onkeyup="filterJobs()">
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h2>Available Placement Opportunities</h2>
+        <div class="job-grid" id="jobList">
+            {% for job in jobs %}
+            <div class="card job-card" data-search="{{ (job.company_name + ' ' + job.job_role + ' ' + job.location)|lower }}">
+                <div class="card-top">
+                    <h3>{{ job.company_name }}</h3>
+                    <span class="badge">{{ job.package_lpa }} LPA</span>
+                </div>
+                <p class="role"><strong>Role:</strong> {{ job.job_role }}</p>
+                <p><strong>Location:</strong> {{ job.location }}</p>
+                <p><strong>Min CGPA:</strong> {{ job.min_cgpa }}</p>
+                <p class="desc">{{ job.description }}</p>
+                {% if session.get('user_id') %}
+                    <button type="button" class="btn-primary full-width apply-btn" data-job-id="{{ job.id }}">Apply Now</button>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn-secondary full-width">Login to Apply</a>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

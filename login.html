@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Placement System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand"><a href="{{ url_for('index') }}">🎓 Student Placement Portal</a></div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Jobs</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+    </nav>
+
+    <div class="auth-box">
+        <h2>Student Login</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="student@example.com">
+
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="••••••••">
+
+            <button type="submit" class="btn-primary full-width">Login</button>
+        </form>
+        <p class="auth-footer">Do you want a new account?<a href="{{ url_for('register') }}">Register Please</a></p>
+    </div>
+</body>
+</html>

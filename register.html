@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Student Placement System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand"><a href="{{ url_for('index') }}">🎓 Student Placement Portal</a></div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Jobs</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+    </nav>
+
+    <div class="auth-box">
+        <h2>विद्यार्थी नोंदणी</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+            <label>Full Name</label>
+            <input type="text" name="name" required placeholder="Your Full Name">
+
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="student@example.com">
+
+            <label>Department</label>
+            <input type="text" name="department" required placeholder="Computer / IT / ENTC / Mechanical">
+
+            <label>CGPA</label>
+            <input type="number" step="0.01" min="0" max="10" name="cgpa" required placeholder="EX. 8.2">
+
+            <label>Password</label>
+            <input type="password" name="password" required minlength="6" placeholder="Minimum 6 Words">
+
+            <button type="submit" class="btn-primary full-width">Create Account</button>
+        </form>
+        <p class="auth-footer">Already have an account? <a href="{{ url_for('login') }}">Login Please</a></p>
+    </div>
+</body>
+</html>
